@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WikiKu - Ensiklopedia</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #202538;
+}
+
+header {
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: 0 2px 10px #0001;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #5265e8;
+}
+
+.hero {
+  padding: 35px 20px;
+  background: linear-gradient(135deg,#536dfe,#8b5cf6);
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 30px;
+}
+
+.search {
+  width: 100%;
+  max-width: 500px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+.card h3 {
+  color: #5265e8;
+}
+
+button {
+  background: #5265e8;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WikiKu 📚</div>
+</header>
+
+<section class="hero">
+  <h1>Selamat Datang di WikiKu</h1>
+  <p>Ensiklopedia pengetahuan untuk semua orang.</p>
+  <input class="search" id="search"
+  placeholder="Cari pengetahuan..." oninput="cari()">
+</section>
+
+<main class="container">
+  <h2>Artikel Pengetahuan</h2>
+
+  <div class="articles" id="articles"></div>
+
+  <h2>Buat Artikel Baru</h2>
+  <input id="judul" placeholder="Judul artikel"
+  style="padding:12px;width:100%;border:1px solid #ddd;border-radius:8px">
+
+  <br><br>
+
+  <textarea id="isi" placeholder="Isi artikel..."
+  style="padding:12px;width:100%;height:120px;border:1px solid #ddd;border-radius:8px"></textarea>
+
+  <button onclick="tambahArtikel()">Terbitkan Artikel</button>
+</main>
+
+<footer>
+  WikiKu © 2026 - Ensiklopedia Terbuka
+</footer>
+
+<script>
+let data = [
+  {
+    judul: "Planet Bumi",
+    isi: "Bumi adalah planet ketiga dari Matahari dan tempat tinggal manusia."
+  },
+  {
+    judul: "Sejarah Indonesia",
+    isi: "Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945."
+  },
+  {
+    judul: "Tata Surya",
+    isi: "Tata Surya adalah sistem yang terdiri dari Matahari dan benda-benda langit yang mengitarinya."
+  }
+];
+
+function tampilkan(daftar = data) {
+  document.getElementById("articles").innerHTML =
+    daftar.map((artikel, index) => `
+      <div class="card">
+        <h3>${artikel.judul}</h3>
+        <p>${artikel.isi}</p>
+      </div>
+    `).join("");
+}
+
+function cari() {
+  let kata = document.getElementById("search").value.toLowerCase();
+
+  let hasil = data.filter(a =>
+    a.judul.toLowerCase().includes(kata) ||
+    a.isi.toLowerCase().includes(kata)
+  );
+
+  tampilkan(hasil);
+}
+
+function tambahArtikel() {
+  let judul = document.getElementById("judul").value.trim();
+  let isi = document.getElementById("isi").value.trim();
+
+  if (!judul || !isi) {
+    alert("Judul dan isi harus diisi!");
+    return;
+  }
+
+  data.push({judul, isi});
+
+  tampilkan();
+
+  document.getElementById("judul").value = "";
+  document.getElementById("isi").value = "";
+
+  alert("Artikel berhasil ditambahkan!");
+}
+
+tampilkan();
+</script>
+
+</body>
+</html>
